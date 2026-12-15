@@ -16,7 +16,7 @@ def main():
     records = []
     for idx, row in df.tail(5).iterrows():
         records.append({
-            "date": idx.strftime("%Y-%m-%d"),
+            "date": idx.strftime("%m/%d/%Y"),
             "open": round(float(row["Open"]), 2),
             "high": round(float(row["High"]), 2),
             "low": round(float(row["Low"]), 2),
@@ -24,8 +24,8 @@ def main():
         })
 
     payload = {
-        "today_hkt": datetime.now(HKT).strftime("%Y-%m-%d"),
-        "timestamp_hkt": datetime.now(HKT).strftime("%Y-%m-%d %H:%M:%S"),
+        "today_hkt": datetime.now(HKT).strftime("%m/%d/%Y"),
+        "timestamp_hkt": datetime.now(HKT).strftime("%m/%d/%Y %H:%M:%S"),
         "records": records,
     }
     resp = requests.post(WEBHOOK_URL, json=payload, timeout=30)
