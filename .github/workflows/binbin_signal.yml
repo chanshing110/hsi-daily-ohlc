@@ -19,4 +19,5 @@ jobs:
           BINBIN_WEBHOOK_URL: ${{ secrets.BINBIN_WEBHOOK_URL }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TINTIN_READ_URL: ${{ secrets.TINTIN_READ_URL }}
         run: python binbin_engine.py
