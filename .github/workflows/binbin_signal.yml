@@ -1,0 +1,22 @@
+name: BinBin Signal Engine
+
+on:
+  schedule:
+    - cron: "0 10 * * 1-5" # 星期一至五 18:00 HKT
+  workflow_dispatch:
+
+jobs:
+  run-binbin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance requests pytz pandas
+      - name: Run binbin_engine.py
+        env:
+          BINBIN_WEBHOOK_URL: ${{ secrets.BINBIN_WEBHOOK_URL }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python binbin_engine.py
